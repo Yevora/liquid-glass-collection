@@ -1,0 +1,13 @@
+node_modules/
+.frames/
+.claude/
+.wrangler/
+*.log
+.DS_Store
+Thumbs.db
+.site/
+.frames-lib/
+推广文案.md
+
+# local verification artifacts (tools/smoke.mjs output)
+_maintenance/
