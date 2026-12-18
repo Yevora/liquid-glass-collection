@@ -9,19 +9,19 @@
 <body>
 <header class="bar">
   <div class="segmented" role="tablist" aria-label="选择项目">
-    <span class="thumb" aria-hidden="true"></span>
-    <button type="button" role="tab" id="tab-web" data-target="panel-web" aria-controls="panel-web" aria-selected="true">Web Liquid Glass</button>
-    <button type="button" role="tab" id="tab-best" data-target="panel-best" aria-controls="panel-best" aria-selected="false" tabindex="-1">The Best Liquid Glass</button>
+    <span class="thumb" aria-hidden="true" style="transform: translateX(100%)"></span>
+    <button type="button" role="tab" id="tab-web" data-target="panel-web" aria-controls="panel-web" aria-selected="false" tabindex="-1">Web Liquid Glass</button>
+    <button type="button" role="tab" id="tab-best" data-target="panel-best" aria-controls="panel-best" aria-selected="true">The Best Liquid Glass</button>
     <button type="button" role="tab" id="tab-webgl" data-target="panel-webgl" aria-controls="panel-webgl" aria-selected="false" tabindex="-1">Liquid Glass WebGL</button>
   </div>
 </header>
 
 <main class="stage">
-  <section class="panel is-active" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
+  <section class="panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
     <iframe title="Web Liquid Glass" data-src="../project-1/web-liquid-glass/demo/index.html" allow="fullscreen" allowfullscreen></iframe>
     <div class="loading" aria-hidden="true"><span></span></div>
   </section>
-  <section class="panel" id="panel-best" role="tabpanel" aria-labelledby="tab-best" hidden>
+  <section class="panel is-active" id="panel-best" role="tabpanel" aria-labelledby="tab-best">
     <iframe title="The Best Liquid Glass" data-src="../project-2/the-best-liquid-glass/index.html" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
     <div class="loading" aria-hidden="true"><span></span></div>
   </section>

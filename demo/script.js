@@ -64,5 +64,5 @@
   });
 
   var start = hashes.indexOf(location.hash.replace(/^#/, ""));
-  select(start >= 0 ? start : 0, false);
+  select(start >= 0 ? start : 1, false);
 })();
