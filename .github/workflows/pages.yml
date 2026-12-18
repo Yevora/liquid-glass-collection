@@ -1,0 +1,53 @@
+name: Deploy Liquid Glass Collection demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout collection
+        uses: actions/checkout@v4
+
+      - name: Fetch original project assets at pinned commits
+        run: |
+          set -e
+          fetch_project() {
+            repo="$1"; commit="$2"; dest="$3"
+            tmp="$(mktemp -d)"
+            git clone --quiet "https://github.com/$repo.git" "$tmp"
+            git -C "$tmp" checkout --quiet "$commit"
+            mkdir -p "$dest"
+            cp -a "$tmp"/. "$dest"/
+            rm -rf "$dest/.git" "$tmp"
+          }
+          fetch_project KaedeharaKazuha1029/web-liquid-glass 906ae9c09f41d00e985b76a7847d25506ee0a5b0 project-1/web-liquid-glass
+          fetch_project lzq20121022-tech/the-best-liquid-glass 6ee84fc6a8c502cb475faae43d58e42e089738d5 project-2/the-best-liquid-glass
+          fetch_project TiHxdvt/liquid-glass-webgl b0d8f8d2199a324589bd5513aee0ba622a0bb3ba project-3/liquid-glass-webgl
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
