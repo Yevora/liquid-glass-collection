@@ -63,6 +63,7 @@
     });
   });
 
-  var start = hashes.indexOf(location.hash.replace(/^#/, ""));
-  select(start >= 0 ? start : 1, false);
+  // Always open on the middle segment (The Best Liquid Glass),
+  // regardless of any hash left over from a previous visit.
+  select(1, false);
 })();
